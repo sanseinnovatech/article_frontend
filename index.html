@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article Dashboard</title>
+    <style>
+      /* ===== THEME TOKENS (Light default) ===== */
+      :root {
+        --bg: #ffffff;
+        --text: #0b1020;
+        --muted: #4b587a;
+        --card: #fafbff;
+        --edge: #dbe3ff;
+        --accent: #3558ff;
+        --good: #1e8d68;
+        --warn: #b57a0e;
+        --shadow: 0 8px 30px rgba(0,0,0,.08);
+        --pill-bg: #f2f5ff;
+      }
+      /* Dark overrides */
+      :root[data-theme="dark"] {
+        --bg:#0b1020;
+        --text:#e6eeff;
+        --muted:#9fb1d6;
+        --card:#121a33;
+        --edge:#273050;
+        --accent:#7c9cff;
+        --good:#27c08a;
+        --warn:#f0b429;
+        --shadow:0 8px 30px rgba(0,0,20,.35);
+        --pill-bg:#0f1733;
+      }
+      /* Follow system if user belum pilih */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]){ color-scheme: dark; }
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme]){ color-scheme: light; }
+      }
+
+      /* ===== BASE ===== */
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+      a{color:var(--accent);text-decoration:none}
+      .wrap{max-width:1100px;margin:0 auto;padding:24px}
+
+      /* ===== HEADER LAYOUT (brand | nav | actions) ===== */
+      .header-bar{
+        display:grid;
+        grid-template-columns: 1fr auto auto;
+        align-items:center;
+        gap:12px;
+      }
+      .brand{display:flex;align-items:center;gap:10px}
+      .brand h2{margin:0;line-height:1.1}
+      nav{display:flex;gap:8px;flex-wrap:wrap}
+      .actions{display:flex;align-items:center;gap:8px}
+      .theme-select{
+        padding:8px 10px;border-radius:10px;
+        border:1px solid var(--edge);
+        background:var(--pill-bg);
+        color:var(--text);
+      }
+
+      /* ===== UI ===== */
+      .btn{
+        border:1px solid var(--edge);
+        background:linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.06));
+        padding:9px 14px;border-radius:10px;color:var(--text);cursor:pointer
+      }
+      .btn:hover{filter:brightness(1.03)}
+      .btn.primary{background:linear-gradient(180deg,rgba(53,88,255,.18),rgba(53,88,255,.10));border-color:var(--accent);color:var(--text)}
+      .btn.success{background:linear-gradient(180deg,rgba(30,141,104,.20),rgba(30,141,104,.10));border-color:var(--good)}
+      .btn.warn{background:linear-gradient(180deg,rgba(181,122,14,.20),rgba(181,122,14,.10));border-color:var(--warn)}
+      .card{background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:16px;padding:18px}
+
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:10px 12px;border-bottom:1px solid var(--edge)}
+      th{text-align:left;color:var(--muted)}
+      .tabs{display:flex;gap:12px;margin-bottom:14px}
+      .tab{padding:8px 14px;border:1px solid var(--edge);border-radius:20px;background:var(--pill-bg);cursor:pointer;color:var(--text)}
+      .tab.active{outline:2px solid var(--accent)}
+      .muted{color:var(--muted)}
+      input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid var(--edge);color:var(--text)}
+      label{display:block;margin:10px 0 6px;color:var(--muted)}
+      .grid{display:grid;gap:16px}
+      .g2{grid-template-columns:1fr 1fr}
+      .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--edge);background:var(--pill-bg);border-radius:999px}
+      .status-publish{border-color:var(--good);color:var(--good)}
+      .status-draft{border-color:var(--muted);color:var(--muted)}
+      .status-thrash{border-color:#bb3d3d;color:#bb3d3d}
+      .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+      .pagination{display:flex;gap:6px;align-items:center}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
